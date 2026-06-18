@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Your Game Zone</title>
+</head>
+
+<body>
+
+<div class="container1">
+
+    <header>
+        <div class="head1">
+            <img class="imglogo" src="images/logo.png" alt="PlayStation Logo">
+            <a href="products.html">
+                <button>PRODUCTS</button>
+            </a>
+        </div>
+
+        <div class="head2">
+            <nav class="navigation">
+                <ul>
+
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="limited.html">Limited Edition</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li><a class="signup-btn" href="signup.html">Sign Up</a></li>
+
+                    <li class="burger-container">
+                        <span class="burger-btn">&#9776;</span>
+                        <div class="burger-menu">
+                            <a href="index.html">Home</a>
+                            <a href="#">My Account</a>
+                            <a href="#">Wishlist</a>
+                            <a href="#">Support</a>
+                            <a href="products.html">Products</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+</div>
+
+<main>
+
+<section class="signup-section">
+
+    <div class="signup-box">
+
+        <h2>Sign Up</h2>
+
+        <form action="#" method="post">
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" name="password" placeholder="Password" minlength="8" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" minlength="8" required>
+
+            <span class="error">Password must contain at least 8 characters</span>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+</body>
+</html>
