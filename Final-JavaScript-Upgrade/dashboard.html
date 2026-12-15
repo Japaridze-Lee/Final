@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | Your Game Zone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="js/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="container1"><header>
+    <div class="head1"><a href="index.html"><img class="imglogo" src="images/logo.png" alt="PlayStation Logo"></a><a href="products.html"><button type="button">PRODUCTS</button></a></div>
+    <div class="head2"><nav class="navigation"><ul>
+        <li><a href="index.html">Home</a></li><li><a href="products.html">Games</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><button id="logout-button" class="nav-logout" type="button">Log Out</button></li>
+    </ul></nav></div>
+</header></div>
+<main class="dashboard-page">
+    <section class="dashboard-wrap">
+        <div class="dashboard-top">
+            <div><p class="eyebrow">PLAYER AREA</p><h1>Welcome back, <span id="dashboard-name">Player</span></h1><p class="dashboard-subtitle">Your personal gaming space.</p></div>
+            <div class="player-avatar"><i class="fa-solid fa-gamepad"></i></div>
+        </div>
+        <div class="dashboard-stats">
+            <article><span>Saved games</span><strong id="dashboard-count">0</strong></article>
+            <article><span>Account status</span><strong>Active</strong></article>
+            <article><span>Member since</span><strong id="member-since">Today</strong></article>
+        </div>
+        <div class="dashboard-section-head">
+            <div><p class="eyebrow">YOUR COLLECTION</p><h2>My Wishlist</h2></div>
+            <a href="products.html" class="dashboard-browse">Browse games <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div id="dashboard-wishlist" class="games dashboard-games"></div>
+        <p id="dashboard-empty" class="empty-state">Your wishlist is empty. Explore the store and save games you love.</p>
+    </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

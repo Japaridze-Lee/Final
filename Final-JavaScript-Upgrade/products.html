@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Game Zone | PlayStation Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="js/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="container1">
+    <header>
+        <div class="head1">
+            <img class="imglogo" src="images/logo.png" alt="PlayStation Logo">
+            <a href="products.html"><button type="button">PRODUCTS</button></a>
+        </div>
+        <div class="head2">
+            <nav class="navigation"><ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="limited.html">Limited Edition</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="signup-btn" href="signup.html">Sign Up</a></li>
+                <li class="burger-container">
+                    <span class="burger-btn">&#9776;</span>
+                    <div class="burger-menu">
+                        <a href="index.html">Home</a>
+                        <a href="dashboard.html">My Account</a>
+                        <a href="products.html">Wishlist & Products</a>
+                        <a href="contact.html">Support</a>
+                    </div>
+                </li>
+            </ul></nav>
+        </div>
+    </header>
+</div>
+<main>
+    <section class="hero-products">
+        <h1>PlayStation Store</h1>
+        <div class="slider"><div class="slides">
+            <img src="images/n1.jpg" alt="PlayStation Banner 1">
+            <img src="images/n2.jpg" alt="PlayStation Banner 2">
+            <img src="images/n3.jpg" alt="PlayStation Banner 3">
+            <img src="images/n4.jpg" alt="PlayStation Banner 4">
+            <img src="images/n5.png" alt="PlayStation Banner 5">
+            <img src="images/n6.jpg" alt="PlayStation Banner 6">
+            <img src="images/n7.jpg" alt="PlayStation Banner 7">
+            <img src="images/n8.jpg" alt="PlayStation Banner 8">
+            <img src="images/n9.jpg" alt="PlayStation Banner 9">
+            <img src="images/n10.jpg" alt="PlayStation Banner 10">
+        </div></div>
+    </section>
+
+    <section class="catalog-tools" aria-label="Game catalogue controls">
+        <div class="catalog-heading">
+            <div><p class="eyebrow">DISCOVER YOUR NEXT ADVENTURE</p><h2>Explore Games</h2></div>
+            <a class="account-link" href="dashboard.html"><i class="fa-regular fa-user"></i> My Dashboard</a>
+        </div>
+        <div class="catalog-controls">
+            <input id="game-search" type="search" placeholder="Search games..." aria-label="Search games">
+            <select id="genre-filter" aria-label="Filter by genre">
+                <option value="all">All genres</option>
+                <option value="action">Action</option>
+                <option value="adventure">Adventure</option>
+                <option value="role-playing-games-rpg">RPG</option>
+                <option value="shooter">Shooter</option>
+                <option value="strategy">Strategy</option>
+                <option value="sports">Sports</option>
+            </select>
+            <select id="sort-games" aria-label="Sort games">
+                <option value="popular">Default order</option>
+                <option value="name">Name A–Z</option>
+                <option value="rating">Top rated</option>
+            </select>
+            <button id="show-favorites" class="catalog-toggle" type="button">♡ Wishlist <span id="wishlist-count">0</span></button>
+        </div>
+        <p id="catalog-status" class="catalog-status" role="status">Loading games…</p>
+        <div id="api-games" class="games api-games" aria-live="polite"></div>
+    </section>
+
+    <section class="productcontainer">
+        <div class="gallery">
+            <input type="radio" name="game" id="img1" checked>
+            <input type="radio" name="game" id="img2">
+            <input type="radio" name="game" id="img3">
+            <input type="radio" name="game" id="img4">
+            <input type="radio" name="game" id="img5">
+            <div class="main-image">
+                <img class="pic pic1" src="images/wolverine.webp" alt="Marvel Wolverine Image 1">
+                <img class="pic pic2" src="images/wolverine2.jpg" alt="Marvel Wolverine Image 2">
+                <img class="pic pic3" src="images/wolverine3.jpg" alt="Marvel Wolverine Image 3">
+                <img class="pic pic4" src="images/wolverine4.jpg" alt="Marvel Wolverine Image 4">
+                <img class="pic pic5" src="images/wolverine5.png" alt="Marvel Wolverine Image 5">
+            </div>
+            <div class="thumbnails">
+                <label for="img1"><img src="images/wolverine.webp" alt="Thumbnail 1"></label>
+                <label for="img2"><img src="images/wolverine2.jpg" alt="Thumbnail 2"></label>
+                <label for="img3"><img src="images/wolverine3.jpg" alt="Thumbnail 3"></label>
+                <label for="img4"><img src="images/wolverine4.jpg" alt="Thumbnail 4"></label>
+                <label for="img5"><img src="images/wolverine5.png" alt="Thumbnail 5"></label>
+            </div>
+        </div>
+        <div class="sliderinfo">
+            <h3>Marvel's Wolverine</h3>
+            <span class="release">September 15, 2026</span>
+            <p>Marvel's Wolverine is an action-adventure game developed by Insomniac Games exclusively for PlayStation. Logan believed he had left the Wolverine behind, but the past refuses to stay buried. Experience brutal combat, cinematic storytelling, and a darker, more mature adventure set in the Marvel universe.</p>
+            <button class="wishlist-btn" type="button" onclick="window.location.href='signup.html'">Join Game Zone</button>
+        </div>
+    </section>
+</main>
+<footer class="ps-footer">
+    <div class="footer-container">
+        <div class="footer-brand"><img src="images/logo.png" alt="PS5 Logo" class="footer-logo"><h2>Your Favorite Play Station</h2></div>
+        <div class="footer-links">
+            <a href="index.html">Home</a><a href="limited.html">Limited Edition</a>
+            <a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-info">
+            <p>Everything about Sony Entertainment.</p>
+            <p>© 2026 Sony Interactive Entertainment LLC. This is not a real PS website, it is an academy final project.</p>
+        </div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/playstation/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com/PlayStation" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/PlayStation/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/user/playstation" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.playstation.com/en-us/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+            <a href="https://www.playstation.com/en-us/support/" target="_blank" rel="noopener">Support</a>
+        </div>
+    </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
