@@ -1297,3 +1297,88 @@ iframe {
         margin-top: 22px;
     }
 }
+
+
+/* ===== Mobile viewport/background and sign-up overlap refinement ===== */
+@media (max-width: 768px) {
+    html, body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+    body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--site-background);
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        filter: none;
+        transform: none;
+    }
+    body::after {
+        display: none !important;
+    }
+    .home-page .mainvid {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        z-index: 0;
+    }
+    .home-page .mainvideo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+    .signup-page .container1,
+    .signup-page .container1 > header {
+        height: 170px;
+        min-height: 170px;
+    }
+    .signup-page .container1 {
+        padding-top: 170px;
+    }
+    .signup-page .container1 > header .head2 {
+        height: 88px;
+        min-height: 88px;
+        flex-basis: 88px;
+    }
+    .signup-page .container1 > header .head2 .navigation > ul {
+        grid-auto-rows: 24px;
+        gap: 5px 6px;
+    }
+    .signup-page .container1 > header .head2 .navigation > ul > li {
+        height: 24px;
+    }
+    .signup-page .signup-section {
+        position: relative;
+        z-index: 1;
+        min-height: calc(100svh - 170px);
+        padding: 26px 14px 48px;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    .signup-page .signup-box {
+        position: relative;
+        z-index: 2;
+        margin: 12px auto 28px;
+    }
+}
+@media (max-width: 380px) {
+    .signup-page .container1,
+    .signup-page .container1 > header {
+        height: 176px;
+        min-height: 176px;
+    }
+    .signup-page .container1 {
+        padding-top: 176px;
+    }
+    .signup-page .signup-section {
+        min-height: calc(100svh - 176px);
+        padding-top: 20px;
+    }
+}
