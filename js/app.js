@@ -4,6 +4,8 @@ import {
     renderWishlist,
     setStatus,
     openGameModal,
+    updateModalWishlist,
+    updateModalRating,
     closeGameModal
 } from "./ui.js";
 
