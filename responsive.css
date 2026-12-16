@@ -1390,3 +1390,11 @@ iframe {
         transform: translateY(40px);
     }
 }
+
+
+/* Sign-up panel: move the complete form 40px below its previous position. */
+@media (max-width: 768px) {
+    .signup-page .signup-box {
+        transform: translateY(40px);
+    }
+}
