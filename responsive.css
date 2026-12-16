@@ -336,3 +336,54 @@
         font-size:18px;
     }
 }
+
+/* Final responsive refinements for the home hero */
+@media (max-width: 768px) {
+    .mainsection {
+        min-height: 620px;
+        height: 100svh;
+    }
+
+    .sectioninfo {
+        width: auto;
+        max-width: 680px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .sectioninfo h1 {
+        font-size: clamp(32px, 7vw, 46px);
+    }
+
+    .sectioninfo p {
+        font-size: clamp(17px, 3.5vw, 22px);
+    }
+}
+
+@media (max-width: 480px) {
+    .mainsection {
+        min-height: 580px;
+    }
+
+    .sectioninfo {
+        left: 18px;
+        right: 18px;
+    }
+
+    .sectioninfo h1 {
+        font-size: clamp(28px, 8vw, 36px);
+        margin-bottom: 14px;
+    }
+
+    .sectioninfo p {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .sectioninfo button {
+        padding: 10px 18px;
+        font-size: 15px;
+    }
+}
