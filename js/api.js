@@ -19,7 +19,7 @@ export async function fetchGames() {
         image: game.thumbnail,
         genre: (game.genre || "Other").toLowerCase().replaceAll(" ", "-"),
         platform: game.platform || "PC",
-        rating: Number(game.rating) || 0,
+        rating: Number(game.rating) > 0 ? Number(game.rating) : null,
         description: game.short_description || "Discover this game.",
         source: "api"
     }));
