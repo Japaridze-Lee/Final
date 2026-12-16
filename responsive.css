@@ -1221,3 +1221,79 @@ iframe {
         min-height: 210px;
     }
 }
+
+
+/* Show the complete background artwork on phones:
+   a soft cover layer fills the screen while the full image remains visible. */
+@media (max-width: 768px) {
+    body {
+        min-height: 100%;
+        background-color: #05070b;
+    }
+
+    body::before {
+        position: fixed;
+        inset: -3px;
+        z-index: -2;
+        background-image: var(--site-background);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: blur(13px) brightness(.58);
+        transform: scale(1.04);
+    }
+
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--site-background);
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+    .home-page::after {
+        display: none;
+    }
+
+    .home-page .mainvid {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+    }
+
+    .home-page .mainvideo {
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+
+/* Put the registration/login panel comfortably below the mobile navigation. */
+@media (max-width: 768px) {
+    .signup-page .signup-section {
+        align-items: flex-start;
+        justify-content: center;
+        padding: 72px 14px 54px;
+        min-height: auto;
+    }
+
+    .signup-page .signup-box {
+        width: min(100%, 430px);
+        margin: 26px auto 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .signup-page .signup-section {
+        padding-top: 58px;
+    }
+
+    .signup-page .signup-box {
+        margin-top: 22px;
+    }
+}
