@@ -972,3 +972,21 @@ body.modal-open { overflow: hidden; }
         height: clamp(235px, 62vw, 330px);
     }
 }
+
+
+/* Products posters: keep their natural proportions and fill the existing image frame. */
+.api-games .dynamic-game-card img,
+.dashboard-games .dynamic-game-card img {
+    display: block;
+    width: 100%;
+    height: clamp(225px, 22vw, 285px);
+    object-fit: cover;
+    object-position: center;
+    background: #080d16;
+}
+@media (max-width: 750px) {
+    .api-games .dynamic-game-card img,
+    .dashboard-games .dynamic-game-card img {
+        height: clamp(235px, 62vw, 330px);
+    }
+}
