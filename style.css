@@ -1104,3 +1104,98 @@ input:invalid:not(:placeholder-shown)+.error {
     background: #0070ff;
     border-radius: 10px;
 }
+
+/* =========================================================
+   LIMITED EDITION — stable desktop layout
+   Keeps both Spider-Man images visible beside the description.
+========================================================= */
+.consolerow {
+    width: min(1400px, calc(100% - 64px));
+    max-width: 1400px;
+    height: auto;
+    margin: 60px auto;
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, .85fr) minmax(320px, 1.15fr);
+    align-items: center;
+    justify-content: stretch;
+    gap: clamp(18px, 2.2vw, 34px);
+}
+
+.consolerow .inforow {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.consolerow .inforow img {
+    display: block;
+    width: 100%;
+    height: clamp(360px, 38vw, 560px);
+    max-height: 560px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+}
+
+.consolerow .consoleinfo2,
+.consolerow .consoleinfo {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.consolerow .consoleinfo2 h2 {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 2.2vw, 36px);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.consolerow .consoleinfo2 p {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 22px;
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.consolerow .consoleinfo2 button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    margin: 8px 0 0;
+    white-space: nowrap;
+}
+
+/* Keep the large console image proportional. */
+.console img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Avoid fixed-size content forcing the Spider-Man section wider. */
+.console,
+.consoleinfo2,
+.consoleinfo,
+.inforow,
+.game-section,
+.game-info,
+.game-gallery {
+    min-width: 0;
+}
+
+@media (min-width: 1131px) {
+    .consolerow {
+        grid-template-columns: minmax(0, .82fr) minmax(0, .82fr) minmax(360px, 1.2fr);
+    }
+}
+
