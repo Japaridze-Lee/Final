@@ -700,3 +700,58 @@ body.modal-open { overflow: hidden; }
         height: 215px;
     }
 }
+
+
+/* Final visual polish: glass-like catalogue cards and pink ratings. */
+.dynamic-game-card {
+    background: rgba(5, 12, 28, .48);
+    border: 1px solid rgba(80, 180, 255, .38);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+}
+
+.dynamic-game-card:hover,
+.dynamic-game-card:focus-visible {
+    background: rgba(5, 12, 28, .58);
+    border-color: rgba(120, 205, 255, .72);
+}
+
+.dynamic-game-info .game-description {
+    min-height: 7em;
+    font-size: 13.5px;
+    line-height: 1.48;
+    -webkit-line-clamp: 5;
+}
+
+.dynamic-game-info .game-rating,
+.dynamic-game-info .game-rating i,
+.dynamic-game-info .game-rating.unrated {
+    color: #ff72b6;
+}
+
+.rating-star {
+    border-color: rgba(255, 114, 182, .55);
+    color: #b85c8d;
+}
+
+.rating-star.is-selected,
+.rating-star:hover {
+    color: #ff72b6;
+    background: rgba(255, 114, 182, .15);
+    border-color: #ff72b6;
+    text-shadow: 0 0 10px rgba(255, 114, 182, .55);
+}
+
+@media (max-width: 520px) {
+    .dynamic-game-card {
+        background: rgba(5, 12, 28, .52);
+        -webkit-backdrop-filter: blur(7px);
+        backdrop-filter: blur(7px);
+    }
+
+    .dynamic-game-info .game-description {
+        min-height: 6.5em;
+        -webkit-line-clamp: 5;
+    }
+}
