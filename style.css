@@ -1199,3 +1199,113 @@ input:invalid:not(:placeholder-shown)+.error {
     }
 }
 
+
+
+/* =========================================================
+   SITE-WIDE FIXED BACKGROUND + TRANSPARENT NAVIGATION
+========================================================= */
+body {
+    --site-background: url("./images/main.png");
+    position: relative;
+    isolation: isolate;
+    background-image: none;
+    background-color: #05070b;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--site-background);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+body.limitedbody {
+    --site-background: url("images/backgr.jpeg");
+    background-image: none;
+}
+
+header {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, .38),
+        rgba(0, 0, 0, .08),
+        transparent
+    );
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+/* Home video is a fixed viewport background, not a short hero panel. */
+body.home-page {
+    --site-background: url("./images/main.png");
+    background-color: #000;
+}
+
+.home-page .mainsection {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.home-page .mainvid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.home-page .mainvideo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-page .mainvid::after {
+    background: rgba(0, 0, 0, .34);
+}
+
+.home-page .sectioninfo {
+    z-index: 2;
+}
+
+/* Keep the site's chosen background behind the footer as well. */
+.ps-footer {
+    background-image: none;
+    background-color: rgba(0, 0, 0, .28);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+/* The product slider should not push the catalogue far below the fold. */
+.hero-products {
+    height: auto;
+    min-height: 0;
+    padding: 118px 0 0;
+}
+
+.hero-products h1 {
+    margin: 0 15px 22px;
+    line-height: 1.1;
+}
+
+.hero-products .slider {
+    height: clamp(360px, 58vh, 600px);
+    min-height: 360px;
+    max-height: 600px;
+}
+
