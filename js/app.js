@@ -10,7 +10,8 @@ import {
 const STORAGE_KEYS = {
     users: "ygz_users",
     session: "ygz_session",
-    wishlist: "ygz_wishlist"
+    wishlist: "ygz_wishlist",
+    ratings: "ygz_game_ratings"
 };
 
 class User {
@@ -30,6 +31,7 @@ class GameStore {
     constructor() {
         this.games = [...fallbackGames];
         this.wishlist = this.read(STORAGE_KEYS.wishlist, []);
+        this.userRatings = this.read(STORAGE_KEYS.ratings, {});
     }
 
     read(key, fallbackValue) {
@@ -64,6 +66,14 @@ class GameStore {
         }
     }
 
+    setUserRating(gameId, rating) {
+        const score = Number(rating);
+        if (!Number.isInteger(score) || score < 1 || score > 5) return;
+
+        this.userRatings[gameId] = score;
+        localStorage.setItem(STORAGE_KEYS.ratings, JSON.stringify(this.userRatings));
+    }
+
     getFiltered({ query = "", genre = "all", sort = "popular", favoritesOnly = false } = {}) {
         let results = this.games.filter((game) => {
             const matchesQuery = game.title.toLowerCase().includes(query.toLowerCase());
@@ -77,7 +87,11 @@ class GameStore {
         }
 
         if (sort === "rating") {
-            results = [...results].sort((a, b) => b.rating - a.rating);
+            results = [...results].sort((a, b) => {
+                const scoreA = this.userRatings[a.id] ?? a.rating ?? 0;
+                const scoreB = this.userRatings[b.id] ?? b.rating ?? 0;
+                return scoreB - scoreA;
+            });
         }
 
         return results;
@@ -85,6 +99,8 @@ class GameStore {
 }
 
 const gameStore = new GameStore();
+const CATALOG_PAGE_SIZE = 12;
+let visibleGamesCount = CATALOG_PAGE_SIZE;
 let favoritesOnly = false;
 let authMode = "register";
 
@@ -175,16 +191,23 @@ function updateCatalog() {
     };
 
     const results = gameStore.getFiltered(filters);
-    renderGames(grid, results, gameStore.wishlist);
+    const visibleGames = results.slice(0, visibleGamesCount);
+    renderGames(grid, visibleGames, gameStore.wishlist, gameStore.userRatings);
 
     const count = document.querySelector("#wishlist-count");
     if (count) count.textContent = gameStore.wishlist.length;
 
+    const loadMoreButton = document.querySelector("#load-more-games");
+    if (loadMoreButton) {
+        loadMoreButton.hidden = visibleGamesCount >= results.length;
+        loadMoreButton.textContent = `Show more games (${Math.min(visibleGamesCount, results.length)} / ${results.length})`;
+    }
+
     const status = document.querySelector("#catalog-status");
     if (status && status.dataset.state !== "loading") {
         status.textContent = favoritesOnly
-            ? `${results.length} saved game(s)`
-            : `${results.length} game(s) found`;
+            ? `Showing ${visibleGames.length} of ${results.length} saved game(s)`
+            : `Showing ${visibleGames.length} of ${results.length} games`;
     }
 }
 
@@ -196,12 +219,22 @@ function initCatalog() {
 
     ["#game-search", "#genre-filter", "#sort-games"].forEach((selector) => {
         const control = document.querySelector(selector);
-        control?.addEventListener("input", updateCatalog);
-        control?.addEventListener("change", updateCatalog);
+        const refreshFilteredCatalog = () => {
+            visibleGamesCount = CATALOG_PAGE_SIZE;
+            updateCatalog();
+        };
+        control?.addEventListener("input", refreshFilteredCatalog);
+        control?.addEventListener("change", refreshFilteredCatalog);
+    });
+
+    document.querySelector("#load-more-games")?.addEventListener("click", () => {
+        visibleGamesCount += CATALOG_PAGE_SIZE;
+        updateCatalog();
     });
 
     document.querySelector("#show-favorites")?.addEventListener("click", (event) => {
         favoritesOnly = !favoritesOnly;
+        visibleGamesCount = CATALOG_PAGE_SIZE;
         event.currentTarget.classList.toggle("active", favoritesOnly);
         event.currentTarget.innerHTML = favoritesOnly
             ? `♥ All games <span id="wishlist-count">${gameStore.wishlist.length}</span>`
@@ -216,30 +249,47 @@ function initCatalog() {
 
 async function handleGameAction(event) {
     const button = event.target.closest("button[data-action]");
-    if (!button) return;
+    const card = event.target.closest(".dynamic-game-card");
+    const action = button?.dataset.action || (card ? "details" : "");
+    const gameId = button?.dataset.id || card?.dataset.id;
+    if (!action || !gameId) return;
 
-    const game = gameStore.games.find((item) => item.id === button.dataset.id);
+    const game = gameStore.games.find((item) => item.id === gameId);
     if (!game) return;
 
-    if (button.dataset.action === "wishlist") {
+    if (action === "wishlist") {
         gameStore.toggleWishlist(game.id);
         updateCatalog();
+        return;
     }
 
-    if (button.dataset.action === "details") {
-        openGameModal(game);
+    if (action === "details") {
+        openGameModal(game, {
+            isSaved: gameStore.wishlist.includes(game.id),
+            userRating: gameStore.userRatings[game.id] || null
+        });
+
         if (game.source === "api") {
             const description = document.querySelector("[data-modal-description]");
             const platform = document.querySelector("[data-modal-platform]");
             if (description) description.textContent = "Loading full game details…";
+
             try {
-                // The second API request depends on the ID returned by the catalogue request.
+                // The detail request uses the ID returned by the catalogue API.
                 const details = await fetchGameDetails(game.id.replace("api-", ""));
+                const modal = document.querySelector("#game-modal");
+                if (modal?.dataset.gameId !== game.id) return;
+
                 if (description) description.textContent = details.description || game.description;
-                if (platform) platform.textContent = `${details.platform || game.platform} · ${details.developer || "Developer info unavailable"}`;
+                if (platform) {
+                    platform.textContent = `${details.platform || game.platform} · ${details.developer || "Developer info unavailable"}`;
+                }
             } catch (error) {
                 console.warn("Detailed game data could not be loaded:", error);
-                if (description) description.textContent = game.description || "Full details are temporarily unavailable.";
+                const modal = document.querySelector("#game-modal");
+                if (modal?.dataset.gameId === game.id && description) {
+                    description.textContent = game.description || "Full details are temporarily unavailable.";
+                }
             }
         }
     }
@@ -262,16 +312,64 @@ function createGameModal() {
                 <h2 id="modal-title" data-modal-title></h2>
                 <p data-modal-platform></p>
                 <p data-modal-description></p>
+                <div class="modal-actions">
+                    <button class="wishlist-action modal-wishlist-action" type="button"
+                        data-action="modal-wishlist" data-modal-wishlist>♡ Add to Wishlist</button>
+                </div>
+                <div class="modal-rating">
+                    <p class="rating-heading">Rate this game</p>
+                    <div class="rating-stars" role="group" aria-label="Choose a rating from one to five stars">
+                        ${[1, 2, 3, 4, 5].map((score) => `<button type="button" class="rating-star" data-action="rate" data-rating="${score}" aria-label="Rate ${score} out of 5">★</button>`).join("")}
+                    </div>
+                    <p class="rating-status" data-modal-rating>Not rated yet. Your rating is saved on this device.</p>
+                </div>
             </div>
         </section>
     `;
 
     document.body.append(modal);
 
-    // Event delegation handles both the backdrop and the close button.
+    // Event delegation handles modal actions and closing controls.
     modal.addEventListener("click", (event) => {
-        if (event.target.closest("[data-close-modal]")) closeGameModal();
+        if (event.target.closest("[data-close-modal]")) {
+            closeGameModal();
+            return;
+        }
+        handleModalAction(event);
     });
+}
+
+function handleModalAction(event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const game = gameStore.games.find((item) => item.id === button.dataset.id);
+    if (!game) return;
+
+    if (button.dataset.action === "modal-wishlist") {
+        gameStore.toggleWishlist(game.id);
+        updateModalWishlist(gameStore.wishlist.includes(game.id));
+    }
+
+    if (button.dataset.action === "rate") {
+        gameStore.setUserRating(game.id, button.dataset.rating);
+        updateModalRating(gameStore.userRatings[game.id]);
+    }
+
+    updateCatalog();
+    refreshDashboardWishlist();
+}
+
+function refreshDashboardWishlist() {
+    const container = document.querySelector("#dashboard-wishlist");
+    if (!container) return;
+
+    renderWishlist(container, gameStore.games, gameStore.wishlist, gameStore.userRatings);
+    const count = document.querySelector("#dashboard-count");
+    const empty = document.querySelector("#dashboard-empty");
+
+    if (count) count.textContent = gameStore.wishlist.length;
+    if (empty) empty.hidden = gameStore.wishlist.length > 0;
 }
 
 function initModalKeys() {
@@ -412,7 +510,7 @@ async function loadDashboardGames() {
     }
 
     const container = document.querySelector("#dashboard-wishlist");
-    renderWishlist(container, gameStore.games, gameStore.wishlist);
+    renderWishlist(container, gameStore.games, gameStore.wishlist, gameStore.userRatings);
 
     document.querySelector("#dashboard-count").textContent = gameStore.wishlist.length;
     document.querySelector("#dashboard-empty").hidden = gameStore.wishlist.length > 0;
@@ -432,7 +530,10 @@ function handleDashboardAction(event) {
     }
 
     if (button.dataset.action === "details") {
-        openGameModal(game);
+        openGameModal(game, {
+            isSaved: gameStore.wishlist.includes(game.id),
+            userRating: gameStore.userRatings[game.id] || null
+        });
     }
 }
 
