@@ -1384,17 +1384,107 @@ iframe {
 }
 
 
-/* Sign-up panel: move the complete form 40px below its previous position. */
+
+
+/* =========================================================
+   SIGN UP — reserve room for the fixed navigation and
+   centre the registration panel in the space below it.
+========================================================= */
+.signup-page .container1 {
+    width: 100%;
+    min-height: 122px;
+    padding-top: 122px;
+}
+
+.signup-page .signup-section {
+    width: 100%;
+    min-height: calc(100vh - 122px);
+    min-height: calc(100svh - 122px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px 56px;
+    box-sizing: border-box;
+}
+
+.signup-page .signup-box {
+    width: min(100%, 430px);
+    max-width: 430px;
+    margin: 0 auto;
+    transform: none;
+    box-sizing: border-box;
+}
+
 @media (max-width: 768px) {
+    .signup-page .container1 {
+        height: 188px;
+        min-height: 188px;
+        padding-top: 188px;
+    }
+
+    .signup-page .container1 > header {
+        height: 188px;
+        min-height: 188px;
+    }
+
+    .signup-page .container1 > header .head2 {
+        height: 88px;
+        min-height: 88px;
+        flex: 0 0 88px;
+    }
+
+    .signup-page .container1 > header .head2 .navigation > ul {
+        grid-auto-rows: 24px;
+        gap: 5px 6px;
+    }
+
+    .signup-page .container1 > header .head2 .navigation > ul > li {
+        height: 24px;
+    }
+
+    .signup-page .signup-section {
+        min-height: calc(100vh - 188px);
+        min-height: calc(100svh - 188px);
+        padding: 42px 16px 60px;
+        align-items: center;
+        justify-content: center;
+    }
+
     .signup-page .signup-box {
-        transform: translateY(40px);
+        width: min(100%, 430px);
+        margin: 0 auto;
+        transform: none;
     }
 }
 
+@media (max-width: 380px) {
+    .signup-page .container1 {
+        height: 194px;
+        min-height: 194px;
+        padding-top: 194px;
+    }
 
-/* Sign-up panel: move the complete form 40px below its previous position. */
-@media (max-width: 768px) {
+    .signup-page .container1 > header {
+        height: 194px;
+        min-height: 194px;
+    }
+
+    .signup-page .signup-section {
+        min-height: calc(100vh - 194px);
+        min-height: calc(100svh - 194px);
+        padding: 34px 12px 48px;
+    }
+
     .signup-page .signup-box {
-        transform: translateY(40px);
+        padding: 22px 16px;
+    }
+}
+
+/* Let the form scroll naturally on short landscape screens. */
+@media (max-height: 620px) and (max-width: 768px) {
+    .signup-page .signup-section {
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 28px;
     }
 }
