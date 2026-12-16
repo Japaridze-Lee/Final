@@ -1,0 +1,258 @@
+/* JavaScript application components */
+.catalog-tools {
+    max-width: 1320px;
+    margin: 55px auto 35px;
+    padding: 0 25px;
+    color: #fff;
+}
+.catalog-heading, .dashboard-section-head, .dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.catalog-heading h2, .dashboard-section-head h2 {
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 5px 0 20px;
+}
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #00eaff;
+    font-weight: 700;
+    margin: 0;
+}
+.account-link, .dashboard-browse {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #087de0;
+    padding: 12px 18px;
+    border-radius: 30px;
+}
+.catalog-controls {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 210px 190px auto;
+    gap: 12px;
+}
+.catalog-controls input, .catalog-controls select {
+    min-width: 0;
+    background: #111c2e;
+    border: 1px solid #29435f;
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: white;
+}
+.catalog-toggle {
+    background: #087de0;
+    border: 0;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.catalog-toggle.active { background: #e3265e; }
+.catalog-status { color: #b7c9df; min-height: 24px; margin: 18px 0; }
+.catalog-status[data-state="warning"] { color: #ffd166; }
+.catalog-status[data-state="success"] { color: #7dffa9; }
+.api-games, .dashboard-games {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 250px));
+    padding: 10px 0 40px;
+}
+.dynamic-game-card {
+    width: auto;
+    max-width: 260px;
+    overflow: hidden;
+    border: 1px solid rgba(0,112,209,.4);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+.dynamic-game-card img { height: 150px; }
+.dynamic-game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+.dynamic-game-info h3 { margin: 9px 0 0; }
+.dynamic-game-info p {
+    color: #b6c4d6;
+    font-size: 13px;
+    margin: 0;
+    text-transform: capitalize;
+}
+.game-rating { color: #ffd166; }
+.wishlist-action, .details-action {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.wishlist-action { background: #087de0; color: white; }
+.wishlist-action.is-saved { background: #a91d55; }
+.details-action { background: #18283d; color: #fff; border: 1px solid #35516c; }
+.game-loader {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #fff;
+    min-height: 150px;
+}
+.game-loader span {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #52657a;
+    border-top-color: #00eaff;
+    border-radius: 50%;
+    animation: game-spin .8s linear infinite;
+}
+@keyframes game-spin { to { transform: rotate(360deg); } }
+
+.game-modal[hidden] { display: none; }
+.game-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(7px);
+}
+.modal-panel {
+    position: relative;
+    z-index: 1;
+    background: #101b2c;
+    color: #fff;
+    width: min(760px, 100%);
+    border: 1px solid #087de0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 20px 80px #000;
+}
+.modal-panel > img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+}
+.modal-copy { padding: 35px 28px; }
+.modal-copy h2 { font-size: 30px; }
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: #07111f;
+    color: white;
+    border: 0;
+    border-radius: 50%;
+    font-size: 28px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+}
+body.modal-open { overflow: hidden; }
+
+.auth-intro, .auth-note, .auth-foot { color: #c6d3e2; line-height: 1.5; }
+.auth-tabs { display: flex; gap: 8px; margin: 0 0 15px; }
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    background: #1a2638;
+    color: white;
+    border: 1px solid #34516f;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.auth-tab.active { background: #087de0; }
+.signup-box input[hidden] { display: none; }
+.signup-box .error { display: block; color: #ff778b; min-height: 20px; }
+.signup-box .error[hidden] { display: none; }
+.auth-foot { text-align: center; margin-top: 20px; }
+.auth-foot a { color: #00c8ff; }
+.nav-logout {
+    background: transparent;
+    color: white;
+    border: 1px solid #087de0;
+    border-radius: 30px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.dashboard-page { min-height: 100vh; padding: 100px 25px 80px; color: #fff; }
+.dashboard-wrap { max-width: 1150px; margin: auto; }
+.dashboard-top {
+    background: linear-gradient(120deg, rgba(0,112,209,.35), rgba(8,18,34,.92));
+    padding: 40px;
+    border: 1px solid rgba(0,160,255,.4);
+    border-radius: 24px;
+}
+.dashboard-top h1 { font-size: clamp(30px, 5vw, 48px); margin: 10px 0; }
+.dashboard-subtitle { color: #b8c9df; }
+.player-avatar {
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    background: #087de0;
+    border-radius: 24px;
+    font-size: 36px;
+}
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 60px;
+}
+.dashboard-stats article {
+    background: #101b2c;
+    padding: 22px;
+    border: 1px solid #263f5c;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.dashboard-stats span { color: #aebed0; }
+.dashboard-stats strong { font-size: 24px; }
+.dashboard-section-head h2 { margin-bottom: 0; }
+.empty-state {
+    color: #bac9da;
+    text-align: center;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 750px) {
+    .catalog-controls { grid-template-columns: 1fr 1fr; }
+    .catalog-controls input { grid-column: 1 / -1; }
+    .modal-panel {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow: auto;
+    }
+    .modal-panel > img { height: 180px; min-height: 180px; }
+    .modal-copy { padding: 22px; }
+    .dashboard-stats { grid-template-columns: 1fr; }
+    .dashboard-top { padding: 25px; }
+    .catalog-heading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 420px) {
+    .catalog-tools { padding: 0 14px; }
+    .catalog-controls { grid-template-columns: 1fr; }
+    .catalog-controls input { grid-column: auto; }
+    .dashboard-page { padding: 75px 14px; }
+    .player-avatar { width: 60px; height: 60px; }
+}
