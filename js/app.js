@@ -1,4 +1,4 @@
-import { fetchGames, fetchGameDetails, fallbackGames } from "./api.js";
+import { fetchGames, fetchGameDetails, fallbackGames } from "./api.js?v=20261216-polish2";
 import {
     renderGames,
     renderWishlist,
@@ -7,7 +7,7 @@ import {
     updateModalWishlist,
     updateModalRating,
     closeGameModal
-} from "./ui.js";
+} from "./ui.js?v=20261216-polish2";
 
 const STORAGE_KEYS = {
     users: "ygz_users",
