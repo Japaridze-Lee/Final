@@ -402,6 +402,10 @@ ul {
 }
 
 .purchase-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     background-color: lime;
     border: 2px solid lime;
     box-shadow: 0 0 15px lime;
@@ -411,12 +415,20 @@ ul {
     font-size: 20px;
     border-radius: 50px;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    transition: 0.8s;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: 0.3s ease;
 }
 
 .purchase-btn:hover {
-    transform: scale(1.05);
-    transition: 0.8s;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px lime;
+    transition: 0.3s ease;
+}
+
+.purchase-btn:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 .game-gallery {
