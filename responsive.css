@@ -961,3 +961,200 @@ iframe {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* =========================================================
+   MOBILE HEADER OVERLAP FIX
+   The full links stay visible; the duplicate burger icon is
+   hidden because its menu is already represented by the links.
+========================================================= */
+@media (max-width: 768px) {
+    .container1 {
+        height: 136px;
+        min-height: 136px;
+        padding-top: 136px;
+    }
+
+    .container1 > header {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        width: 100%;
+        height: 136px;
+        min-height: 136px;
+        padding: 8px 12px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        overflow: hidden;
+    }
+
+    .container1 > header .head1 {
+        width: 100%;
+        height: 54px;
+        min-height: 54px;
+        flex: 0 0 54px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .container1 > header .head2 {
+        width: 100%;
+        height: 58px;
+        min-height: 58px;
+        flex: 0 0 58px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container1 > header .head2 .navigation {
+        width: 100%;
+        height: 100%;
+    }
+
+    .container1 > header .head2 .navigation > ul {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 25px;
+        align-content: center;
+        justify-items: center;
+        align-items: center;
+        gap: 4px 6px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .container1 > header .head2 .navigation > ul > li {
+        display: flex;
+        min-width: 0;
+        width: 100%;
+        height: 25px;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .container1 > header .head2 .navigation > ul > li.burger-container {
+        display: none !important;
+    }
+
+    .container1 > header .head2 .navigation > ul > li > a {
+        display: inline-block;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+        font-size: clamp(12px, 3.3vw, 15px);
+        line-height: 1.1;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .container1 > header .imglogo {
+        width: clamp(100px, 27vw, 135px);
+        max-height: 48px;
+        object-fit: contain;
+    }
+
+    .container1 > header .head1 button {
+        padding: 8px 15px;
+        font-size: 15px;
+        line-height: 1;
+    }
+
+    /* The content begins below the compact header, never underneath it. */
+    .hero-products {
+        padding-top: 14px;
+    }
+
+    .hero-products h1 {
+        position: static;
+        width: 100%;
+        margin: 12px 10px 14px;
+        padding: 0 10px;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+    }
+
+    .services-section {
+        padding-top: 28px;
+    }
+
+    .services-section h1 {
+        position: static;
+        margin-top: 0;
+        line-height: 1.12;
+    }
+}
+
+/* Sign Up has one extra navigation link, so give its header a third row. */
+@media (max-width: 768px) {
+    .signup-page .container1 {
+        height: 158px;
+        min-height: 158px;
+        padding-top: 158px;
+    }
+
+    .signup-page .container1 > header {
+        height: 158px;
+        min-height: 158px;
+    }
+
+    .signup-page .container1 > header .head2 {
+        height: 80px;
+        min-height: 80px;
+        flex-basis: 80px;
+    }
+
+    .signup-page .container1 > header .head2 .navigation > ul {
+        grid-auto-rows: 23px;
+        gap: 3px 5px;
+    }
+
+    .signup-page .container1 > header .head2 .navigation > ul > li {
+        height: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .container1,
+    .container1 > header {
+        height: 140px;
+        min-height: 140px;
+    }
+
+    .container1 {
+        padding-top: 140px;
+    }
+
+    .container1 > header {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .container1 > header .head1 {
+        gap: 10px;
+    }
+
+    .container1 > header .head2 .navigation > ul > li > a {
+        font-size: 12px;
+    }
+
+    .signup-page .container1,
+    .signup-page .container1 > header {
+        height: 160px;
+        min-height: 160px;
+    }
+
+    .signup-page .container1 {
+        padding-top: 160px;
+    }
+}
