@@ -912,3 +912,33 @@ body.modal-open { overflow: hidden; }
     object-position: center;
     background: rgba(0, 0, 0, .38);
 }
+
+
+/* Refined wishlist typography: lighter, cleaner labels. */
+.dynamic-game-info .wishlist-action,
+.modal-wishlist-action {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: .15px;
+}
+.dynamic-game-info .wishlist-action.is-saved,
+.modal-wishlist-action.is-saved {
+    font-weight: 400;
+}
+
+/* Keep the established card window dimensions while filling the artwork area. */
+.api-games .dynamic-game-card img,
+.dashboard-games .dynamic-game-card img {
+    width: 100%;
+    height: clamp(225px, 22vw, 285px);
+    object-fit: fill;
+    object-position: center;
+    background: #080d16;
+}
+@media (max-width: 750px) {
+    .api-games .dynamic-game-card img,
+    .dashboard-games .dynamic-game-card img {
+        height: clamp(235px, 62vw, 330px);
+    }
+}
